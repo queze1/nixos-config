@@ -95,11 +95,11 @@
     "creamlinux-installer": {
       "flake": false,
       "locked": {
-        "lastModified": 1795712708,
-        "narHash": "sha256-WpMCm7RCpgsvQk0b9CsYI3aBhsC3FYDPR4S9Fc1Evy0=",
+        "lastModified": 1795786189,
+        "narHash": "sha256-nNigo4ZbIAFGekxLsoEL4uwwY9+KMW60DAwjNV4re9k=",
         "owner": "Novattz",
         "repo": "creamlinux-installer",
-        "rev": "eb97521627bbba8ee6fcbaf6488b05febc247be9",
+        "rev": "fe2626f63a1154c2dbf2f0657eecd8373e79afc3",
         "type": "github"
       },
       "original": {
