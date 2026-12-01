@@ -12,6 +12,7 @@ in {
 
   config = lib.mkIf cfg.enable {
     my.profiles.pc.enable = true;
+    my.printing.enable = true;
 
     my.syncthing = {
       devices.able-archer = {
