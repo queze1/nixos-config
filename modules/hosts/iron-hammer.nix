@@ -20,17 +20,16 @@ in {
         addresses = ["tcp://100.84.92.27:22000"];
       };
       folders = {
-        media = {
-          id = "media";
-          label = "Media";
-          path = "/home/queze/Documents/Media";
+        documents = {
+          id = "documents";
+          label = "Documents";
+          path = "/home/queze/Documents";
           devices = ["able-archer"];
-        };
-        school = {
-          id = "school";
-          label = "School";
-          path = "/home/queze/Documents/School";
-          devices = ["able-archer"];
+          ignorePatterns = [
+            "obsidian"
+            ".[^/]*/"
+            "**/.[^/]*/"
+          ];
         };
       };
     };

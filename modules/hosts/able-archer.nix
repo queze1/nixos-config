@@ -17,17 +17,16 @@ in {
         addresses = ["tcp://100.104.155.85:22000"];
       };
       folders = {
-        media = {
-          id = "media";
-          label = "Media";
-          path = "/home/queze/Documents/Media";
+        documents = {
+          id = "documents";
+          label = "Documents";
+          path = "/home/queze/Documents";
           devices = ["iron-hammer"];
-        };
-        school = {
-          id = "school";
-          label = "School";
-          path = "/home/queze/Documents/School";
-          devices = ["iron-hammer"];
+          ignorePatterns = [
+            "obsidian"
+            ".[^/]*/"
+            "**/.[^/]*/"
+          ];
         };
       };
     };
