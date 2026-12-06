@@ -1,16 +1,16 @@
 {
   config,
   lib,
-  pkgs,
+  pkgs-unstable,
   ...
 }: let
   myCfg = config.my.apps.filebrowser-quantum;
-  package = pkgs.filebrowser-quantum;
+  package = pkgs-unstable.filebrowser-quantum; # use unstable to stay on v2.X
 
   dataDir = "/var/lib/filebrowser-quantum";
   defaultSource = "${dataDir}/files";
   user = myCfg.user;
-  configFile = (pkgs.formats.yaml {}).generate "filebrowser-quantum.yaml" {
+  configFile = (pkgs-unstable.formats.yaml {}).generate "filebrowser-quantum.yaml" {
     server = {
       database.path = "${dataDir}/filebrowser.sqlite";
       cacheDir = "${dataDir}/cache";
@@ -71,7 +71,7 @@ in {
       description = "FileBrowser Quantum";
       after = ["network.target"];
       wantedBy = ["multi-user.target"];
-      path = [pkgs.ffmpeg];
+      path = [pkgs-unstable.ffmpeg];
       preStart = lib.optionalString myCfg.useDefaultSource ''
         mkdir -p ${defaultSource}
       '';
