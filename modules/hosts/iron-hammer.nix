@@ -45,6 +45,11 @@ in {
     };
     my.btrbk.enable = true;
 
+    # VMs
+    virtualisation.libvirtd.enable = true;
+    programs.virt-manager.enable = true;
+    users.users.${mainUser}.extraGroups = ["libvirtd"];
+
     # Services
     my.beszel-agent.enable = true;
 
