@@ -21,7 +21,7 @@ in {
         ...
       }: {
         imports = [
-          inputs.nvf.homeManagerModules.default
+          inputs.nvf.homeModules.default
         ];
 
         my.home.preservation.extraDirectories = [
