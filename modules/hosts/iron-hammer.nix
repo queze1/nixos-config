@@ -50,7 +50,6 @@ in {
 
     # Programs
     my.programs = {
-      aegisub.enable = true;
       bitwarden.enable = true;
       direnv.enable = true;
       firefox.enable = true;
