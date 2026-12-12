@@ -11,15 +11,15 @@
       "type": "Container",
       "image_name": "ghcr.io/alexta69/metube",
       "image_tag": "latest",
-      "image_digest": "sha256:c423654da5b9d29b02a8092713607b906d63d17fd7e0a2f52228218a0d3e2a7b",
-      "hash": "sha256-5wSAKgUHTi7+eZXTarl2qjfFqlP/Zys1v1jB3FGaa8Q="
+      "image_digest": "sha256:e8a00e0db8304c255a6f4b8e27a203658ea8fa68fd1e94cb0a5d974d8cfa9f03",
+      "hash": "sha256-QjbfNgfhuZjjmOpMJvYw79S7tA70i1ztIt3CAVahteM="
     },
     "ghcr.io/guillevc/yubal": {
       "type": "Container",
       "image_name": "ghcr.io/guillevc/yubal",
       "image_tag": "latest",
-      "image_digest": "sha256:1447663d19eb69e4c6c6d274e979a99c4013a7d0a7666ca1bf2127612cd639eb",
-      "hash": "sha256-QLbHn9CqQ7iV/q5QzQHHfPWkEETO3ETmwX86WN/+uZo="
+      "image_digest": "sha256:ce55229738a68953eae1cd3adca8a67d50bf2300ca23e9fc2f3f6ed144f5487a",
+      "hash": "sha256-Fh4/69MGB+cwrv1FVezY7+xu3ObVnC1TpDzLKYn9UmA="
     }
   },
   "version": 8
