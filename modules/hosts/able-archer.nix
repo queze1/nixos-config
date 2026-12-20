@@ -70,7 +70,13 @@ in {
       nvf.enable = true;
       obsidian.enable = true;
       vesktop.enable = true;
-      yazi.enable = true;
+      yazi = {
+        enable = true;
+        openers = {
+          imv.enable = true;
+          unrar.enable = true;
+        };
+      };
     };
 
     # Backups

@@ -68,13 +68,21 @@ in {
       nvf.enable = true;
       obs.enable = true;
       obsidian.enable = true;
+      pinta.enable = true;
       qbittorrent.enable = true;
       steam = {
         enable = true;
         creamlinux.enable = true;
       };
       vesktop.enable = true;
-      yazi.enable = true;
+      yazi = {
+        enable = true;
+        openers = {
+          imv.enable = true;
+          pinta.enable = true;
+          unrar.enable = true;
+        };
+      };
     };
 
     # Backups
