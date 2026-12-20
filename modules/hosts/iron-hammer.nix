@@ -75,7 +75,14 @@ in {
         creamlinux.enable = true;
       };
       vesktop.enable = true;
-      yazi.enable = true;
+      yazi = {
+        enable = true;
+        openers = {
+          imv.enable = true;
+          pinta.enable = true;
+          unrar.enable = true;
+        };
+      };
     };
 
     # Backups
