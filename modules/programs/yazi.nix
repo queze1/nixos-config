@@ -48,17 +48,18 @@ in {
                   desc = "View image in imv";
                 }
               ];
-              pinta = [
-                {
-                  run = ''${lib.getExe pkgs.pinta} %s'';
-                  desc = "Edit image with pinta";
-                }
-              ];
               unrar = [
                 {
                   run = ''${lib.getExe pkgs.unrar} x %s1'';
                   block = true;
                   desc = "Extract archive with unrar";
+                }
+              ];
+            } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86_64 {
+              pinta = [
+                {
+                  run = ''${lib.getExe pkgs.pinta} %s'';
+                  desc = "Edit image with pinta";
                 }
               ];
             };
@@ -78,10 +79,9 @@ in {
                 }
                 {
                   mime = "image/*";
-                  use = [
-                    "imv"
-                    "pinta"
-                  ];
+                  use =
+                    ["imv"]
+                    ++ lib.optional pkgs.stdenv.hostPlatform.isx86_64 "pinta";
                 }
               ];
             };
