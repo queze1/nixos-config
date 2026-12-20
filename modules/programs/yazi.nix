@@ -17,12 +17,19 @@
       '';
   });
 in {
-  options.my.programs.yazi.enable = lib.mkEnableOption "Yazi";
+  options.my.programs.yazi = {
+    enable = lib.mkEnableOption "Yazi";
+    openers = {
+      imv.enable = lib.mkEnableOption "imv opener";
+      pinta.enable = lib.mkEnableOption "pinta opener";
+      unrar.enable = lib.mkEnableOption "unrar opener";
+    };
+  };
 
   config = lib.mkIf cfg.enable {
     home-manager.sharedModules = [
       ({config, ...}: let
-        cfg = config.xdg.userDirs;
+        userDirs = config.xdg.userDirs;
       in {
         home.packages = [
           clipboard-jh # used by system-clipboard
@@ -35,20 +42,20 @@ in {
           settings = {
             mgr.sort_by = "natural";
             opener = {
-              imv = [
+              imv = lib.optionals cfg.openers.imv.enable [
                 {
                   run = ''${lib.getExe pkgs.imv} -n %s1 %d1'';
                   block = true;
                   desc = "View image in imv";
                 }
               ];
-              pinta = lib.optionals config.my.programs.pinta.enable [
+              pinta = lib.optionals cfg.openers.pinta.enable [
                 {
                   run = ''${lib.getExe pkgs.pinta} %s'';
                   desc = "Edit image with pinta";
                 }
               ];
-              unrar = [
+              unrar = lib.optionals cfg.openers.unrar.enable [
                 {
                   run = ''${lib.getExe pkgs.unrar} x %s1'';
                   block = true;
@@ -60,17 +67,13 @@ in {
               prepend_rules = [
                 {
                   url = "*.rar";
-                  use = [
-                    "unrar"
-                  ];
+                  use = lib.optionals cfg.openers.unrar.enable ["unrar"];
                 }
                 {
                   mime = "image/*";
                   use =
-                    [
-                      "imv"
-                    ]
-                    ++ lib.optionals config.my.programs.pinta.enable ["pinta"];
+                    lib.optionals cfg.openers.imv.enable ["imv"]
+                    ++ lib.optionals cfg.openers.pinta.enable ["pinta"];
                 }
               ];
             };
@@ -130,27 +133,27 @@ in {
                 }
                 {
                   key = "m";
-                  path = cfg.music;
+                  path = userDirs.music;
                   desc = "Music";
                 }
                 {
                   key = "d";
-                  path = cfg.download;
+                  path = userDirs.download;
                   desc = "Downloads";
                 }
                 {
                   key = "D";
-                  path = cfg.documents;
+                  path = userDirs.documents;
                   desc = "Documents";
                 }
                 {
                   key = "p";
-                  path = cfg.pictures;
+                  path = userDirs.pictures;
                   desc = "Pictures";
                 }
                 {
                   key = "v";
-                  path = cfg.videos;
+                  path = userDirs.videos;
                   desc = "Videos";
                 }
                 {
