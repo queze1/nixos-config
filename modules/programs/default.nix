@@ -24,7 +24,6 @@ in {
         in [
           pkgs.celluloid
           pkgs.gnome-clocks
-          pkgs.pinta
           pkgs.qalculate-qt
 
           # Development

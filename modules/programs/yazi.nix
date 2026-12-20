@@ -42,7 +42,7 @@ in {
                   desc = "View image in imv";
                 }
               ];
-              pinta = [
+              pinta = lib.optionals config.my.programs.pinta.enable [
                 {
                   run = ''${lib.getExe pkgs.pinta} %s'';
                   desc = "Edit image with pinta";
@@ -66,10 +66,11 @@ in {
                 }
                 {
                   mime = "image/*";
-                  use = [
-                    "imv"
-                    "pinta"
-                  ];
+                  use =
+                    [
+                      "imv"
+                    ]
+                    ++ lib.optionals config.my.programs.pinta.enable ["pinta"];
                 }
               ];
             };

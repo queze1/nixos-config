@@ -68,6 +68,7 @@ in {
       nvf.enable = true;
       obs.enable = true;
       obsidian.enable = true;
+      pinta.enable = true;
       qbittorrent.enable = true;
       steam = {
         enable = true;
