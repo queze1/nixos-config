@@ -35,12 +35,6 @@ in {
           settings = {
             mgr.sort_by = "natural";
             opener = {
-              aegisub = [
-                {
-                  run = ''${lib.getExe pkgs.aegisub} %s'';
-                  desc = "Edit subtitles with Aegisub";
-                }
-              ];
               imv = [
                 {
                   run = ''${lib.getExe pkgs.imv} -n %s1 %d1'';
@@ -64,12 +58,6 @@ in {
             };
             open = {
               prepend_rules = [
-                {
-                  url = "*.ass";
-                  use = [
-                    "aegisub"
-                  ];
-                }
                 {
                   url = "*.rar";
                   use = [
