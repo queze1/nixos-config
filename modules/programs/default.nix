@@ -24,6 +24,7 @@ in {
         in [
           pkgs.celluloid
           pkgs.gnome-clocks
+          pkgs.pinta
           pkgs.qalculate-qt
 
           # Development
@@ -41,8 +42,7 @@ in {
           pkgs.wl-clipboard
           tumblrBackup
           tumblrToEbook
-        ]
-        ++ lib.optional pkgs.stdenv.hostPlatform.isx86_64 pkgs.pinta;
+        ];
 
         programs.btop = {
           enable = true;
