@@ -1,6 +1,8 @@
 {
   config,
   lib,
+  pkgs,
+  inputs,
   ...
 }: let
   cfg = config.services.forgejo;
@@ -23,6 +25,8 @@ in {
   config = lib.mkIf myCfg.enable {
     services.forgejo = {
       enable = true;
+      # Revert when https://codeberg.org/forgejo/forgejo/pulls/15675 is merged in
+      package = inputs.nixpkgs-forgejo.legacyPackages.${pkgs.stdenv.hostPlatform.system}.forgejo;
       settings = {
         server = {
           DOMAIN = myCfg.domain;
