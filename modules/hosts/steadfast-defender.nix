@@ -23,8 +23,9 @@ in {
     # Hosted services
     my.apps = {
       autoAssignPorts = true;
-      attic.enable = true;
       actual.enable = true;
+      ark-rp-viz.enable = true;
+      attic.enable = true;
       forgejo.enable = true;
       github2forgejo.enable = true;
       immich.enable = true;
