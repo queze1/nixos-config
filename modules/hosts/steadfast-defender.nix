@@ -13,6 +13,7 @@ in {
     my.profiles.home-server.enable = true;
 
     # Ingress & routing
+    my.cloudflared.enable = true;
     my.ddns.enable = true;
     my.caddy = {
       enable = true;
