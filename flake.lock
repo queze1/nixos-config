@@ -669,11 +669,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797909416,
-        "narHash": "sha256-N/KpVdl7/dtH4LbrNTXaNbuqmvD8Y+EEw4R2AXVJ26Q=",
+        "lastModified": 1797910326,
+        "narHash": "sha256-xgFMIZAQfSlVs2zrxc14xECc3gn1nbCGTHpfxx52s50=",
         "owner": "queze1",
         "repo": "nixos-secrets",
-        "rev": "f91038628c8e87480a14df522306acedf9c65c69",
+        "rev": "ccb1fc832b821240568d1d1fb23f963f2b3a117d",
         "type": "github"
       },
       "original": {
