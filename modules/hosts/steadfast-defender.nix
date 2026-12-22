@@ -24,10 +24,16 @@ in {
     my.apps = {
       autoAssignPorts = true;
       attic.enable = true;
+      actual.enable = true;
+      forgejo.enable = true;
+      github2forgejo.enable = true;
       immich.enable = true;
+      music-stack.enable = true;
+      open-webui.enable = true;
       paperless.enable = true;
       restic-server.enable = true;
       searxng.enable = true;
+      sillytavern.enable = true;
     };
 
     # Backups

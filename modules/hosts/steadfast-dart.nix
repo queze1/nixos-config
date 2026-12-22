@@ -30,13 +30,21 @@ in {
     my.apps = {
       autoAssignPorts = true;
       actual.enable = true;
+      actual.domain = "old.actual.osipol.uk";
       ark-rp-viz.enable = true;
       forgejo.enable = true;
+      forgejo.domain = "old.forgejo.osipol.uk";
       github2forgejo.enable = true;
       music-stack.enable = true;
+      navidrome.domain = "old.navidrome.osipol.uk";
+      metube.domain = "old.metube.osipol.uk";
+      picard.domain = "old.picard.osipol.uk";
+      yubal.domain = "old.yubal.osipol.uk";
       open-webui.enable = true;
+      open-webui.domain = "old.openwebui.osipol.uk";
       restic-server.enable = true;
       sillytavern.enable = true;
+      sillytavern.domain = "old.sillytavern.osipol.uk";
     };
 
     # To deploy to VPS without building on target

@@ -158,39 +158,41 @@ in {
       })
       cfg.backups;
 
-    services.restic.backups = lib.mapAttrs (_: backup: let
-      restartHooks = serviceRestartHooks backup.restartServices;
-    in
-      (removeAttrs backup ["restartServices"])
-      // {
-        backupPrepareCommand = combineCommands [backup.backupPrepareCommand restartHooks.prepare];
-        backupCleanupCommand = combineCommands [restartHooks.cleanup backup.backupCleanupCommand];
-        paths = let
-          allPaths = backup.paths ++ cfg.extraPaths;
-        in
-          if cfg.snapshotsDir != null
-          then map toSubpath allPaths
-          else allPaths;
-        exclude = let
-          allExclude = backup.exclude ++ cfg.extraExclude;
-        in
-          if cfg.snapshotsDir != null
-          then map toSubpath allExclude
-          else allExclude;
-      })
-    cfg.backups;
+    services.restic.backups =
+      lib.mapAttrs (_: backup: let
+        restartHooks = serviceRestartHooks backup.restartServices;
+      in
+        (removeAttrs backup ["restartServices"])
+        // {
+          backupPrepareCommand = combineCommands [backup.backupPrepareCommand restartHooks.prepare];
+          backupCleanupCommand = combineCommands [restartHooks.cleanup backup.backupCleanupCommand];
+          paths = let
+            allPaths = backup.paths ++ cfg.extraPaths;
+          in
+            if cfg.snapshotsDir != null
+            then map toSubpath allPaths
+            else allPaths;
+          exclude = let
+            allExclude = backup.exclude ++ cfg.extraExclude;
+          in
+            if cfg.snapshotsDir != null
+            then map toSubpath allExclude
+            else allExclude;
+        })
+      cfg.backups;
 
     # Give each restic service ambient capacities instead of running as root
     # https://restic.readthedocs.io/en/latest/080_examples.html#backing-up-your-system-without-running-restic-as-root
-    systemd.services = lib.mapAttrs' (name: backup:
-      lib.nameValuePair "restic-backups-${name}" {
-        serviceConfig = lib.mkIf (backup.user != "root") {
-          DynamicUser = true;
-          AmbientCapabilities = "CAP_DAC_READ_SEARCH";
-          CapabilityBoundingSet = "CAP_DAC_READ_SEARCH";
-        };
-      })
-    cfg.backups;
+    systemd.services =
+      lib.mapAttrs' (name: backup:
+        lib.nameValuePair "restic-backups-${name}" {
+          serviceConfig = lib.mkIf (backup.user != "root") {
+            DynamicUser = true;
+            AmbientCapabilities = "CAP_DAC_READ_SEARCH";
+            CapabilityBoundingSet = "CAP_DAC_READ_SEARCH";
+          };
+        })
+      cfg.backups;
 
     environment.systemPackages = lib.optional cfg.createRemoteWrapper remoteResticWrapper;
   };
