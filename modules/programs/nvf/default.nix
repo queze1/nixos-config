@@ -108,11 +108,11 @@ in {
 
             # Session and project management
             session.nvim-session-manager.enable = true;
-            projects.project-nvim = {
-              enable = true;
-              setupOpts = {
-                manual_mode = false;
-              };
+            extraPlugins.project-nvim = {
+              package = pkgs.vimPlugins.project-nvim;
+              setup = ''
+                require("project").setup({ manual_mode = false })
+              '';
             };
 
             # Punish spamming the same key

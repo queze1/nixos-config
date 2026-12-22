@@ -63,6 +63,13 @@
           # Use lib.mkAfter to override default keybinds
           lazy.plugins.telescope.keys = lib.mkAfter [
             {
+              key = "<Leader>fp";
+              mode = "n";
+              action = "<cmd>Telescope projects<CR>";
+              desc = "Projects [Telescope]";
+              silent = true;
+            }
+            {
               key = "<Leader>fo";
               mode = "n";
               action = "<cmd>Telescope oldfiles<CR>";
