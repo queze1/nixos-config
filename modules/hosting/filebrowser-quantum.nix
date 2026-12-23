@@ -29,9 +29,10 @@
     };
     auth = {
       adminUsername = "admin";
-      methods.proxy = {
+      methods.password = {
         enabled = true;
-        header = "X-Webauth-User";
+        minLength = 12;
+        signup = false;
       };
     };
   };
