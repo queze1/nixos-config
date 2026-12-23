@@ -35,7 +35,6 @@ in {
       open-webui.enable = true;
       paperless.enable = true;
       restic-server.enable = true;
-      searxng.enable = true;
       sillytavern.enable = true;
     };
 
