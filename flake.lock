@@ -442,22 +442,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-actions-languageserver": {
-      "locked": {
-        "lastModified": 1791543291,
-        "narHash": "sha256-6yNJ7m/zyeYK4hjW2GUCQXYMpcGUNTNP/nYrGXYk4IY=",
-        "owner": "keirlawson",
-        "repo": "nixpkgs",
-        "rev": "0f480b202262f8efb74a4e53f05a0cad73f64239",
-        "type": "github"
-      },
-      "original": {
-        "owner": "keirlawson",
-        "ref": "init-actions-languageserver",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-forgejo": {
       "locked": {
         "lastModified": 1796840808,
@@ -651,7 +635,6 @@
         "nix-index-database": "nix-index-database",
         "nixos-anywhere": "nixos-anywhere",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-actions-languageserver": "nixpkgs-actions-languageserver",
         "nixpkgs-forgejo": "nixpkgs-forgejo",
         "nixpkgs-stable": "nixpkgs-stable",
         "noctalia-v4": "noctalia-v4",

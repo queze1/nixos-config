@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  self,
   ...
 }: {
   config = lib.mkIf config.my.programs.nvf.enable {
@@ -10,13 +9,11 @@
         lib,
         pkgs,
         ...
-      }: let
-        actions-languageserver = self.packages.${pkgs.stdenv.hostPlatform.system}.actions-languageserver;
-      in {
+      }: {
         programs.nvf.settings.vim.lsp.servers.actionsls = {
           # From https://github.com/actions/languageservices/tree/main/languageserver
           cmd = [
-            (lib.getExe actions-languageserver)
+            (lib.getExe pkgs.actions-languageserver)
             "--stdio"
           ];
           filetypes = ["yaml"];
