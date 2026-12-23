@@ -627,11 +627,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797990037,
-        "narHash": "sha256-fl9cEUNVlS82eFaFcbS71VDzUTUt856M8rlmFb54wwE=",
+        "lastModified": 1797990975,
+        "narHash": "sha256-9aNYa0r65QCTCpHLptHrblZGRY4R/wY1aDIJr1LJjVA=",
         "owner": "queze1",
         "repo": "nixos-secrets",
-        "rev": "a865517d35618f528b880b578ce5620337933d69",
+        "rev": "eab5b063142e7a9555b1e0e16bd236e415437202",
         "type": "github"
       },
       "original": {
