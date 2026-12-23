@@ -94,7 +94,7 @@ flake-parts for flake outputs, every nixosConfiguration does an import-tree on /
 ├── docs                           # assets for README.md
 ├── modules
 │   ├── constants.nix
-│   ├── deployment                 # deployment tooling (e.g. comin)
+│   ├── deployment                 # deployment tools (e.g. comin)
 │   ├── desktop                    # desktop environment (e.g. niri)
 │   ├── hosting                    # self-hosted applications & networking
 │   │   ├── infra
