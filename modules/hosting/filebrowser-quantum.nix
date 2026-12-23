@@ -66,6 +66,13 @@ in {
   };
 
   config = lib.mkIf myCfg.enable {
+    sops.secrets.filebrowser-quantum-env = {
+      owner = user;
+      group = user;
+      mode = "0400";
+      restartUnits = ["filebrowser-quantum.service"];
+    };
+
     systemd.services.filebrowser-quantum = {
       description = "FileBrowser Quantum";
       after = ["network.target"];
@@ -76,6 +83,7 @@ in {
       '';
       serviceConfig = {
         ExecStart = "${lib.getExe package} -c ${configFile}";
+        EnvironmentFile = config.sops.secrets.filebrowser-quantum-env.path;
         User = user;
         Group = user;
         Restart = "on-failure";
