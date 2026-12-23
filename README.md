@@ -26,7 +26,7 @@ My personal NixOS config. I do things on my computer and self-host stuff.
 
 <img src="docs/home-servers.jpg" alt="My two home servers" width="600">
 <blockquote>
-  My two home servers (from left: <em>steadfast-defender</em>, <em>steadfast-dart</em>), as of September 2026.
+  My two home servers, as of September 2026.
 </blockquote>
 
   
@@ -54,7 +54,7 @@ My personal NixOS config. I do things on my computer and self-host stuff.
   Server overview (as of 08/09/2026).
 </blockquote>
 
-<img src="docs/beszel2-2026-09-08.png" alt="Beszel server monitoring dashboard (steadfast-dart)" width="600">
+<img src="docs/beszel2-2026-09-08.png" alt="Beszel server monitoring dashboard" width="600">
 <blockquote>
   View for a single server (as of 08/09/2026).
 </blockquote>

@@ -108,13 +108,6 @@ in {
             Persistent = true;
           };
         };
-        steadfast-dart = {
-          timerConfig = {
-            OnCalendar = "hourly";
-            RandomizedDelaySec = "15m";
-            Persistent = true;
-          };
-        };
       };
     };
 

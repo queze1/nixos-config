@@ -98,13 +98,6 @@ in {
             Persistent = false;
           };
         };
-        steadfast-dart = {
-          timerConfig = {
-            OnCalendar = "02:00";
-            RandomizedDelaySec = "1h";
-            Persistent = false;
-          };
-        };
         personal-backup = {
           # Managed by Backrest on host machine
           timerConfig = null;

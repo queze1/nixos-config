@@ -229,16 +229,6 @@ in {
             alerts = [{type = "discord";}];
           }
           {
-            name = "Restic Server (steadfast-dart)";
-            group = "Private Services";
-            url = "https://steadfast-dart.restic-server.osipol.uk";
-            conditions = [
-              "[STATUS] == 401"
-              "[RESPONSE_TIME] < ${responseTimeLimit}"
-            ];
-            alerts = [{type = "discord";}];
-          }
-          {
             name = "ARK RP Visualisation";
             group = "Public Websites";
             url = "https://ark-rp-visualisation.osipol.uk/";
