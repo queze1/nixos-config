@@ -15,17 +15,17 @@ in {
 
   options.my.apps.music-stack = {
     enable = lib.mkEnableOption "music stack";
-    enableFilebrowserQuantum = lib.mkOption {
+    enableFilebrowserQuantumIntegration = lib.mkOption {
       type = lib.types.bool;
       default = config.my.apps.music-stack.enable;
-      description = "Whether to configure FileBrowser Quantum for the music directory.";
+      description = "Whether to give FileBrowser Quantum access to the music directory.";
     };
   };
 
   config =
     lib.mkIf (
       config.my.apps.music-stack.enable
-      || config.my.apps.music-stack.enableFilebrowserQuantum
+      || config.my.apps.music-stack.enableFilebrowserQuantumIntegration
       || config.my.apps.navidrome.enable
       || config.my.apps.metube.enable
       || config.my.apps.yubal.enable
@@ -56,11 +56,10 @@ in {
           };
         };
       }
-      (lib.mkIf config.my.apps.music-stack.enableFilebrowserQuantum {
+      (lib.mkIf (config.my.apps.filebrowser-quantum.enable && config.my.apps.music-stack.enableFilebrowserQuantumIntegration) {
         users.users.${config.my.apps.filebrowser-quantum.user}.extraGroups = ["music"];
 
         my.apps.filebrowser-quantum = {
-          enable = true;
           sources = [musicDir];
         };
       })
