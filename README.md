@@ -123,7 +123,6 @@ flake-parts for flake outputs, every nixosConfiguration does an import-tree on /
 │       └── utm.nix
 ├── npins                          # non-flake inputs (e.g. docker images)
 ├── outputs                        # flake outputs
-│   ├── colmena.nix                # - machines managed by colmena
 │   ├── hosts                      # - host definitions
 │   ├── iso.nix                    # - custom iso images
 │   └── ...
