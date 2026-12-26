@@ -25,6 +25,8 @@ in {
       }
     ];
 
+    nixpkgs.overlays = [inputs.comin.overlays.default];
+
     services.comin = {
       enable = true;
       remotes = [
