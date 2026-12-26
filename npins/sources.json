@@ -11,8 +11,8 @@
       "type": "Container",
       "image_name": "ghcr.io/alexta69/metube",
       "image_tag": "latest",
-      "image_digest": "sha256:a1e9f7e68fe269eaacd4d6cead981dc2c740f8fe338e1064041a61bd80f65bf8",
-      "hash": "sha256-YhxzdCYzuYIAdH5Kgs+1W6/3Y1R4zyJSvGpsJve+02g="
+      "image_digest": "sha256:fe1db8c44aab65141376a7e4057fee1bc42e5ed3277cada2432cf83992566132",
+      "hash": "sha256-4erzGRK8QS9UsjGovUPqwxYLmaEDGek+tEXtocERh5k="
     },
     "ghcr.io/guillevc/yubal": {
       "type": "Container",
