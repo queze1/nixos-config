@@ -16,11 +16,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793664468,
-        "narHash": "sha256-NnRimA3m4VGA59K8TSH4V+opIa91oeI5JXmI1xn4EPo=",
+        "lastModified": 1798680184,
+        "narHash": "sha256-bN3/n2q1d9PbaEHI/mJLYdsdcVw9a13POiyxRYN05Fk=",
         "owner": "queze1",
         "repo": "ark-rp-visualisation",
-        "rev": "9c98c95101937491d805c9250c98e21a2b827577",
+        "rev": "afa717a67077da4938239c42374593a7360f7397",
         "type": "github"
       },
       "original": {
